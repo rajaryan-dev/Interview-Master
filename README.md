@@ -20,15 +20,13 @@ GEMINI_API_KEY=your-google-ai-studio-api-key
 
 Keep this file private. It is excluded from Git. The backend also accepts `GOOGLE_API_KEY`, `GOOGLE_GENAI_API_KEY`, or `Google_GENAI_Api_Key` for the Gemini key.
 
-## Deploying the frontend on Netlify
+## Deployment
 
 The root `netlify.toml` config builds the frontend from `frontend/` and rewrites app routes to `index.html`. Deploy the repository's `main` branch on Netlify.
 
-The API must also be deployed separately; Netlify hosts the frontend, not this Express server. Set these environment variables in the corresponding hosting dashboards:
+The root `render.yaml` defines a free Render web service for the Express API. Create a Blueprint in Render from this repository and provide the requested MongoDB URI, Gemini API key, and frontend origin in Render's environment settings. Render generates the JWT secret.
 
-- Frontend (Netlify): `VITE_API_URL` — the deployed backend's public origin, without an `/api` suffix.
-- Backend: `FRONTEND_URL` — the public frontend origin, such as `https://your-site.netlify.app`.
-- Backend: `COOKIE_SAME_SITE=none` when frontend and backend use different sites. Production cookies require HTTPS.
+After Render creates the backend, set `VITE_API_URL` in Netlify to the backend's public origin, without an `/api` suffix, then trigger a new frontend deployment. Set `FRONTEND_URL` in Render to the Netlify site origin. The Blueprint uses `COOKIE_SAME_SITE=none` for cross-site HTTP-only cookies; production cookies require HTTPS.
 
 The frontend defaults to `http://localhost:3000` for local development.
 
