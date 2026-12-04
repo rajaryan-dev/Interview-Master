@@ -20,6 +20,18 @@ GEMINI_API_KEY=your-google-ai-studio-api-key
 
 Keep this file private. It is excluded from Git. The backend also accepts `GOOGLE_API_KEY`, `GOOGLE_GENAI_API_KEY`, or `Google_GENAI_Api_Key` for the Gemini key.
 
+## Deploying the frontend on Netlify
+
+The root `netlify.toml` config builds the frontend from `frontend/` and rewrites app routes to `index.html`. Deploy the repository's `main` branch on Netlify.
+
+The API must also be deployed separately; Netlify hosts the frontend, not this Express server. Set these environment variables in the corresponding hosting dashboards:
+
+- Frontend (Netlify): `VITE_API_URL` — the deployed backend's public origin, without an `/api` suffix.
+- Backend: `FRONTEND_URL` — the public frontend origin, such as `https://your-site.netlify.app`.
+- Backend: `COOKIE_SAME_SITE=none` when frontend and backend use different sites. Production cookies require HTTPS.
+
+The frontend defaults to `http://localhost:3000` for local development.
+
 ## Run locally
 
 Install dependencies and start the backend:

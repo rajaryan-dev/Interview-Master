@@ -11,11 +11,19 @@ function createToken(user) {
     )
 }
 
+function authCookieOptions() {
+    const sameSite = process.env.COOKIE_SAME_SITE || "lax"
+    return {
+        httpOnly: true,
+        sameSite,
+        secure: process.env.NODE_ENV === "production" || sameSite === "none",
+        path: "/"
+    }
+}
+
 function setAuthCookie(res, token) {
     res.cookie("token", token, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
+        ...authCookieOptions(),
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
 }
@@ -95,7 +103,7 @@ async function logout(req, res) {
         )
     }
 
-    res.clearCookie("token")
+    res.clearCookie("token", authCookieOptions())
     return res.status(200).json({ message: "Logout successful." })
 }
 

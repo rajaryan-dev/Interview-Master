@@ -5,10 +5,13 @@ const cors = require("cors")
 
 const app = express()
 
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
 
 app.use(express.json())
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials:true
 }))
 app.use(cookieParser())
