@@ -1,0 +1,63 @@
+# Interview Master
+
+Interview Master helps candidates prepare for a role by analyzing a resume or self-description against a job description. It generates an interview report with a match score, technical and behavioral questions, skill gaps, and a preparation plan. It can also generate a tailored resume PDF.
+
+## Requirements
+
+- Node.js 22 or newer
+- MongoDB (MongoDB Atlas or a local MongoDB server)
+- A Gemini API key from Google AI Studio
+
+## Configuration
+
+Create `backend/.env` and set the following values:
+
+```env
+MONGO_URI=mongodb+srv://<database-user>:<password>@<cluster-host>/interview-master
+JWT_SECRET=replace-with-a-long-random-secret
+GEMINI_API_KEY=your-google-ai-studio-api-key
+```
+
+Keep this file private. It is excluded from Git. The backend also accepts `GOOGLE_API_KEY`, `GOOGLE_GENAI_API_KEY`, or `Google_GENAI_Api_Key` for the Gemini key.
+
+## Run locally
+
+Install dependencies and start the backend:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+In another terminal, install dependencies and start the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the frontend at `http://localhost:5173`. The API listens on `http://localhost:3000`; `GET /api/health` checks that the backend is running. The backend connects to MongoDB before it starts listening.
+
+## Frontend checks
+
+Run these commands from `frontend`:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Main API routes
+
+- `POST /api/auth/register` — create an account
+- `POST /api/auth/login` — sign in
+- `POST /api/auth/logout` — sign out
+- `GET /api/auth/getMe` — get the signed-in user
+- `GET /api/interview` — list the signed-in user's reports
+- `POST /api/interview` — generate a report (PDF resume or self-description and job description)
+- `GET /api/interview/:interviewId` — retrieve a report
+- `POST /api/interview/resume/pdf/:interviewReportId` — generate a tailored resume PDF
+
+Authentication uses an HTTP-only cookie. Resume uploads currently accept PDF files up to 3 MB.
