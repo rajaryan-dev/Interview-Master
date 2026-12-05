@@ -220,6 +220,11 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
         background-color: rgba($accent, 0.05);
     }
 
+    &--active {
+        border-color: $accent;
+        background-color: rgba($accent, 0.08);
+    }
+
     &__icon {
         color: $accent;
         margin-bottom: 0.25rem;
@@ -237,6 +242,12 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
         color: $text-muted;
         margin: 0;
     }
+}
+
+.upload-error {
+    margin: 0;
+    color: #ff8a9e;
+    font-size: 0.8rem;
 }
 
 // ── OR Divider ────────────────────────────────────────────────────────────────
@@ -317,6 +328,11 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
 
     &:active {
         transform: scale(0.98);
+    }
+
+    &:disabled {
+        cursor: wait;
+        opacity: 0.65;
     }
 }
 

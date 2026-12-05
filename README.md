@@ -24,7 +24,7 @@ Keep this file private. It is excluded from Git. The backend also accepts `GOOGL
 
 ### Frontend on Vercel
 
-Import this repository into Vercel and set the project root directory to `frontend`. Vercel builds with `npm run build` and publishes `dist`. Set `VITE_API_URL` to the backend's public origin, without an `/api` suffix (currently `https://interview-master-api.onrender.com`). The `frontend/vercel.json` rewrite supports direct navigation to React Router routes.
+Import this repository into Vercel and set the project root directory to `frontend`. Vercel builds with `npm run build` and publishes `dist`. Set the Vercel environment variable `VITE_API_URL` to the backend's public origin, without an `/api` suffix (for example, `https://interview-master-api.onrender.com`), then redeploy the frontend. The browser sends API requests, including resume uploads, directly to Render; Vercel only serves the frontend. The `frontend/vercel.json` rewrite supports direct navigation to React Router routes.
 
 ### Backend on Render
 
@@ -74,4 +74,4 @@ npm run build
 - `GET /api/interview/:interviewId` — retrieve a report
 - `POST /api/interview/resume/pdf/:interviewReportId` — generate a tailored resume PDF
 
-Authentication uses an HTTP-only cookie. Resume uploads currently accept PDF files up to 3 MB.
+Authentication uses an HTTP-only cookie. Resume uploads accept PDF and DOCX files up to 5 MB. Uploads use `POST /api/interview` as `multipart/form-data`, with the file in the `resume` field. Render's `FRONTEND_URL` must allow the deployed Vercel origin for credentialed API requests.

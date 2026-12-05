@@ -1,15 +1,21 @@
 const { PDFParse } = require("pdf-parse")
+const mammoth = require("mammoth")
 const { generateInterviewReport, generateResumePdf } = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
 
-async function extractPdfText(buffer) {
-    const parser = new PDFParse({ data: buffer })
-    try {
-        const result = await parser.getText()
-        return result.text
-    } finally {
-        await parser.destroy()
+async function extractResumeText(file) {
+    if (file.mimetype === "application/pdf") {
+        const parser = new PDFParse({ data: file.buffer })
+        try {
+            const result = await parser.getText()
+            return result.text
+        } finally {
+            await parser.destroy()
+        }
     }
+
+    const result = await mammoth.extractRawText({ buffer: file.buffer })
+    return result.value
 }
 
 async function generateInterviewReportController(req, res) {
@@ -24,7 +30,11 @@ async function generateInterviewReportController(req, res) {
 
         let resume = ""
         if (req.file) {
-            resume = await extractPdfText(req.file.buffer)
+            try {
+                resume = await extractResumeText(req.file)
+            } catch {
+                return res.status(422).json({ message: "Unable to read the uploaded resume. Ensure it is a valid PDF or DOCX file." })
+            }
         }
 
         const aiReport = await generateInterviewReport({

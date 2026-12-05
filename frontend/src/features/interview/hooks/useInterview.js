@@ -17,17 +17,13 @@ export const useInterview = () => {
 
     const generateReport = useCallback(async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
-        let response = null
         try {
-            response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
+            const response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
             setReport(response.interviewReport)
-        } catch (error) {
-            console.log(error)
+            return response.interviewReport
         } finally {
             setLoading(false)
         }
-
-        return response?.interviewReport || null
     }, [setLoading, setReport])
 
     const getReportById = useCallback(async (id) => {
