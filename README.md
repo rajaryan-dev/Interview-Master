@@ -22,11 +22,15 @@ Keep this file private. It is excluded from Git. The backend also accepts `GOOGL
 
 ## Deployment
 
-The root `netlify.toml` config builds the frontend from `frontend/` and rewrites app routes to `index.html`. Deploy the repository's `main` branch on Netlify.
+### Frontend on Vercel
 
-The root `render.yaml` defines a free Render web service for the Express API. Create a Blueprint in Render from this repository and provide the requested MongoDB URI, Gemini API key, and frontend origin in Render's environment settings. Render generates the JWT secret.
+Import this repository into Vercel and set the project root directory to `frontend`. Vercel builds with `npm run build` and publishes `dist`. Set `VITE_API_URL` to the backend's public origin, without an `/api` suffix (currently `https://interview-master-api.onrender.com`). The `frontend/vercel.json` rewrite supports direct navigation to React Router routes.
 
-After Render creates the backend, set `VITE_API_URL` in Netlify to the backend's public origin, without an `/api` suffix, then trigger a new frontend deployment. Set `FRONTEND_URL` in Render to the Netlify site origin. The Blueprint uses `COOKIE_SAME_SITE=none` for cross-site HTTP-only cookies; production cookies require HTTPS.
+### Backend on Render
+
+The root `render.yaml` defines the Express API service. Create a Blueprint in Render from this repository and provide `MONGO_URI`, `GEMINI_API_KEY`, and `FRONTEND_URL` in Render's environment settings. Render generates `JWT_SECRET`.
+
+Set `FRONTEND_URL` to the exact Vercel production origin (for example, `https://interview-master-sepia-nu.vercel.app`). The Blueprint uses `COOKIE_SAME_SITE=none` for cross-site HTTP-only cookies; production cookies require HTTPS. If you change Vercel domains, update `FRONTEND_URL` and redeploy the backend.
 
 The frontend defaults to `http://localhost:3000` for local development.
 
