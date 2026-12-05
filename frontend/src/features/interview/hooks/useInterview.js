@@ -13,7 +13,7 @@ export const useInterview = () => {
         throw new Error("useInterview must be used within an InterviewProvider")
     }
 
-    const { loading, setLoading, report, setReport, reports, setReports } = context
+    const { loading, setLoading, report, setReport, reports, setReports, reportsError, setReportsError } = context
 
     const generateReport = useCallback(async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
@@ -43,17 +43,18 @@ export const useInterview = () => {
     const getReports = useCallback(async () => {
         setLoading(true)
         let response = null
+        setReportsError("")
         try {
             response = await getAllInterviewReports()
             setReports(response.interviewReports)
         } catch (error) {
-            console.log(error)
+            setReportsError(error.response?.data?.message || error.message || "Unable to load your interview plans.")
         } finally {
             setLoading(false)
         }
 
         return response?.interviewReports || []
-    }, [setLoading, setReports])
+    }, [setLoading, setReports, setReportsError])
 
     const getResumePdf = useCallback(async (interviewReportId) => {
         setLoading(true)
@@ -82,6 +83,6 @@ export const useInterview = () => {
         }
     }, [ interviewId, getReportById, getReports ])
 
-    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }
+    return { loading, report, reports, reportsError, generateReport, getReportById, getReports, getResumePdf }
 
 }

@@ -5,6 +5,7 @@ const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").rep
 const api = axios.create({
     baseURL:apiBaseUrl,
     withCredentials:true,
+    timeout:30000,
 })
 
 export const generateInterviewReport = async ({jobDescription,selfDescription,resumeFile})=>{
@@ -13,7 +14,7 @@ export const generateInterviewReport = async ({jobDescription,selfDescription,re
     formData.append("selfDescription",selfDescription)
     if (resumeFile) formData.append("resume", resumeFile)
 
-    const response = await api.post("/api/interview/", formData)
+    const response = await api.post("/api/interview/", formData, { timeout:120000 })
     return response .data
 }
 

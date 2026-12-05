@@ -4,7 +4,8 @@ const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").rep
 
 const api = axios.create({
     baseURL:`${apiBaseUrl}/api/auth`,
-    withCredentials:true
+    withCredentials:true,
+    timeout:30000
 })
 
 export async function register(username,email,password){
