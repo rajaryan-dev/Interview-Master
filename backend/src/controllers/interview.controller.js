@@ -42,17 +42,13 @@ async function generateInterviewReportController(req, res) {
             selfDescription,
             jobDescription
         })
-        const title = typeof aiReport.title === "string" && aiReport.title.trim()
-            ? aiReport.title.trim()
-            : "Interview Preparation"
 
         const interviewReport = await interviewReportModel.create({
             user: req.user.id,
             resume,
             selfDescription,
             jobDescription,
-            ...aiReport,
-            title
+            ...aiReport
         })
 
         return res.status(201).json({
@@ -60,7 +56,7 @@ async function generateInterviewReportController(req, res) {
             interviewReport
         })
     } catch (error) {
-        return res.status(500).json({ message: error.message || "Unable to generate interview report." })
+        return res.status(error.statusCode || 500).json({ message: error.message || "Unable to generate interview report." })
     }
 }
 

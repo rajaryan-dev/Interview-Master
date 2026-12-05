@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import '../../interview/style/interview.scss'
 import { useInterview } from '../../interview/hooks/useInterview.js'
 
@@ -62,10 +63,20 @@ const Interview = () => {
 
 
 
-    if (loading || !report) {
+    if (loading) {
         return (
             <main className='loading-screen'>
                 <h1>Loading your interview plan...</h1>
+            </main>
+        )
+    }
+
+    if (!report || !Number.isFinite(report.matchScore) || !report.technicalQuestions?.length || !report.behavioralQuestions?.length || !report.preparationPlan?.length) {
+        return (
+            <main className='loading-screen'>
+                <h1>This interview plan is incomplete.</h1>
+                <p>Please return home and generate a new plan.</p>
+                <Link to='/'>Return home</Link>
             </main>
         )
     }
