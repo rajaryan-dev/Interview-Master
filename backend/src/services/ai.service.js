@@ -11,6 +11,29 @@ const ai = new GoogleGenAI({
         process.env.Google_GENAI_Api_Key
 })
 
+const retryableAiStatuses = new Set([ 429, 500, 502, 503, 504 ])
+
+async function generateContentWithRetry(request) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+            return await ai.models.generateContent(request)
+        } catch (error) {
+            const status = error.statusCode || error.status
+            if (!retryableAiStatuses.has(status)) {
+                throw error
+            }
+
+            if (attempt === 2) {
+                const unavailableError = new Error("The AI service is temporarily busy. Please try again in a minute.")
+                unavailableError.statusCode = status
+                throw unavailableError
+            }
+
+            await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)))
+        }
+    }
+}
+
 
 const interviewReportSchema = z.object({
     matchScore: z.number().min(0).max(100),
@@ -98,7 +121,7 @@ Job description:
 ${jobDescription}
 `
 
-    const response = await ai.models.generateContent({
+    const response = await generateContentWithRetry({
         model: "gemini-3.8-flash",
         contents: prompt,
         config: {
@@ -166,7 +189,7 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
                         The resume should not be so lengthy, it should ideally be 1-2 pages long when converted to PDF. Focus on quality rather than quantity and make sure to include all the relevant information that can increase the candidate's chances of getting an interview call for the given job descriptio
                         `
 
-    const response = await ai.models.generateContent({
+    const response = await generateContentWithRetry({
         model: "gemini-3.8-flash",
         contents: prompt,
         config: {
