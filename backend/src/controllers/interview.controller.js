@@ -42,13 +42,17 @@ async function generateInterviewReportController(req, res) {
             selfDescription,
             jobDescription
         })
+        const title = typeof aiReport.title === "string" && aiReport.title.trim()
+            ? aiReport.title.trim()
+            : "Interview Preparation"
 
         const interviewReport = await interviewReportModel.create({
             user: req.user.id,
             resume,
             selfDescription,
             jobDescription,
-            ...aiReport
+            ...aiReport,
+            title
         })
 
         return res.status(201).json({

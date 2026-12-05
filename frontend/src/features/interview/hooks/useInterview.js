@@ -41,7 +41,6 @@ export const useInterview = () => {
     }, [setLoading, setReport])
 
     const getReports = useCallback(async () => {
-        setLoading(true)
         let response = null
         setReportsError("")
         try {
@@ -49,12 +48,10 @@ export const useInterview = () => {
             setReports(response.interviewReports)
         } catch (error) {
             setReportsError(error.response?.data?.message || error.message || "Unable to load your interview plans.")
-        } finally {
-            setLoading(false)
         }
 
         return response?.interviewReports || []
-    }, [setLoading, setReports, setReportsError])
+    }, [setReports, setReportsError])
 
     const getResumePdf = useCallback(async (interviewReportId) => {
         setLoading(true)
